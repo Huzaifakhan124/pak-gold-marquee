@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak Gold Marquee (PGM) | Jauharabad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans antialiased">
+
+   <!-- Royal Welcome Site Visit Popup -->
+    <div id="welcome-popup" class="royal-modal-backdrop is-open fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="royal-modal-card theme-bg-card border theme-border rounded-3xl p-8 sm:p-10 max-w-md w-full text-center">
+            <div class="royal-modal-shimmer"></div>
+
+            <div class="royal-badge-anim w-16 h-16 rounded-2xl gold-gradient-bg text-zinc-950 font-serif font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-lg">
+                PGM
+            </div>
+
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold block mb-1">Pak Gold Marquee</span>
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold gold-gradient-text mb-3">Welcome to PGM</h2>
+
+            <div class="h-0.5 w-14 bg-gold/40 mx-auto mb-4"></div>
+
+            <p class="text-sm sm:text-base font-medium mb-8 leading-relaxed">
+                Place your first order with Pak Gold Marquee
+            </p>
+
+            <button type="button" id="continue-site-btn" class="w-full py-3.5 gold-gradient-bg text-zinc-950 font-bold rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition duration-200 text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                <span>Continue to Site</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 transition-all duration-300 theme-nav backdrop-blur-md border-b theme-border shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- PGM Brand Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="pgm-logo-badge shrink-0">
+                        <span class="pgm-logo-text">PGM</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider gold-gradient-text block leading-none">PAK GOLD</span>
+                        <span class="text-[10px] tracking-[0.25em] theme-text-muted uppercase block font-sans mt-1">Marquee &amp; Event Complex</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                    <a href="#about" class="nav-link py-1 transition duration-200">About Us</a>
+                    <a href="#services" class="nav-link py-1 transition duration-200">Services</a>
+                    <a href="#calculator" class="nav-link py-1 transition duration-200">Packages</a>
+                    <a href="#gallery" class="nav-link py-1 transition duration-200">Gallery</a>
+                    <a href="#reviews" class="nav-link py-1 transition duration-200">Reviews</a>
+                    <a href="#location" class="nav-link py-1 transition duration-200">Location</a>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="theme-toggle" type="button" class="px-3.5 py-2 rounded-full border theme-border hover:border-gold transition duration-300 flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider focus:outline-none" title="Toggle Light or Dark Theme">
+                        <i class="fa-solid fa-sun text-sm text-amber-400" id="theme-icon"></i>
+                        <span id="theme-label">Light Mode</span>
+                    </button>
+
+                    <a href="#booking" class="px-5 py-2.5 gold-gradient-bg text-zinc-950 font-semibold rounded-xl shadow-md hover:brightness-110 transition duration-300">
+                        <i class="fa-solid fa-calendar-check mr-2"></i>Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="theme-toggle-mobile" type="button" class="p-2.5 rounded-full border theme-border text-gold focus:outline-none" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-sun text-base text-amber-400" id="theme-icon-mobile"></i>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" class="p-2 nav-link focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden theme-bg-sec border-b theme-border px-4 pt-2 pb-6 space-y-2" id="mobile-menu">
+            <a href="#about" class="nav-link block py-2.5 px-2 rounded-lg text-base font-medium border-b theme-border">About Us</a>
+            <a href="#services" class="nav-link block py-2.5 px-2 rounded-lg text-base font-medium border-b theme-border">Services</a>
+            <a href="#calculator" class="nav-link block py-2.5 px-2 rounded-lg text-base font-medium border-b theme-border">Packages</a>
+            <a href="#gallery" class="nav-link block py-2.5 px-2 rounded-lg text-base font-medium border-b theme-border">Gallery</a>
+            <a href="#reviews" class="nav-link block py-2.5 px-2 rounded-lg text-base font-medium border-b theme-border">Reviews</a>
+            <a href="#location" class="nav-link block py-2.5 px-2 rounded-lg text-base font-medium border-b theme-border">Location</a>
+            <a href="#booking" class="block w-full text-center py-3 mt-3 gold-gradient-bg text-zinc-950 font-bold rounded-xl shadow-md">Book Event</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] flex items-center justify-center pt-12 pb-20 overflow-hidden bg-slate-950 text-slate-100">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=80"
+                 alt="Pak Gold Marquee Stage &amp; Lighting Decor"
+                 class="w-full h-full object-cover object-center opacity-40 scale-105"
+                 onerror="handleImageFallback(this, 'PAK GOLD MARQUEE', 'Luxury Stage &amp; Event Complex')">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/65 to-slate-950/90"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-gold/50 bg-slate-900/80 mb-6 backdrop-blur-sm shadow-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-xs uppercase tracking-widest text-gold-light font-semibold">Owners: Arshad Khan Baloch &amp; Ahsan Awan</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-serif font-bold tracking-tight leading-tight mb-6 text-white">
+                Royal Celebrations &amp; Unforgettable Events at
+                <span class="block mt-2 hero-gold-text">Pak Gold Marquee (PGM)</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                Located at Mangoor Bypass Road, Jauharabad, District Khushab. Customized stage decor,catering, and grand lighting setups.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-3.5 gold-gradient-bg text-zinc-950 font-bold rounded-xl text-base shadow-xl hover:brightness-110 transition duration-300">
+                    <i class="fa-solid fa-crown mr-2"></i>Book Your Date
+                </a>
+                <a href="https://wa.me/923026259676?text=Hi%20Pak%20Gold%20Marquee,%20I%20want%20to%20inquire%20about%20event%20booking" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-base transition duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 theme-bg-sec relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-gold text-xs font-semibold tracking-widest uppercase">Leadership &amp; Excellence</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-bold mt-1">
+                            Welcome to <span class="gold-gradient-text">Pak Gold Marquee</span>
+                        </h2>
+                    </div>
+                    <p class="theme-text-muted leading-relaxed">
+                        Owned and managed by <strong class="text-gold font-semibold">Arshad Khan Baloch</strong> and <strong class="text-gold font-semibold">Ahsan Awan</strong>, Pak Gold Marquee (PGM) is Jauharabad's premier event complex.
+                    </p>
+                    <p class="theme-text-muted text-sm leading-relaxed">
+                        We specialize in Barat, Walima, Mehndi, and Corporate events with grand stage setups, uninterrupted generator power backup, central air conditioning, and secure parking.
+                    </p>
+
+                    <div class="p-5 rounded-2xl theme-bg-card border theme-border shadow-sm">
+                        <div class="flex items-center space-x-4">
+                            <div class="pgm-logo-badge shrink-0">
+                                <span class="pgm-logo-text">PGM</span>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-base">Arshad Khan Baloch &amp; Ahsan Awan</h4>
+                                <p class="text-xs text-gold font-medium">Owners &amp; Managing Partners</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Owner Photo Placeholder Slot (Add owner photo when ready) -->
+                <!-- Owner Photo Slot -->
+              <!-- Owners Photo Slot (2 Cards Side-by-Side) -->
+                <div class="relative">
+                    <div id="owner-photo-slot" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Owner 1 -->
+                        <div class="group relative rounded-2xl overflow-hidden border theme-border theme-bg-card h-[380px] shadow-xl">
+                            <img src="arshad.jpeg"
+                                 alt="Arshad Khan Baloch - Pak Gold Marquee"
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                                 onerror="handleImageFallback(this)">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <span class="text-[10px] text-gold-light font-semibold uppercase tracking-widest block">Co-Owner</span>
+                                <h4 class="font-serif font-bold text-base leading-snug">Arshad Khan Baloch</h4>
+                            </div>
+                        </div>
+
+                        <!-- Owner 2 -->
+                        <div class="group relative rounded-2xl overflow-hidden border theme-border theme-bg-card h-[380px] shadow-xl">
+                            <img src="ahsan.jpeg"
+                                 alt="Ahsan Awan - Pak Gold Marquee"
+                                 class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                                 onerror="handleImageFallback(this)">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <span class="text-[10px] text-gold-light font-semibold uppercase tracking-widest block">Co-Owner</span>
+                                <h4 class="font-serif font-bold text-base leading-snug">Ahsan Awan</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                        <p class="text-xs theme-text-muted mt-1 max-w-xs">
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Showcase -->
+    <section id="services" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Our Hospitality</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold mt-1">Services &amp; Management</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card theme-bg-card p-8 rounded-2xl border theme-border transition duration-300 shadow-md">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5 transition">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="service-title text-xl font-serif font-bold mb-2 transition">Custom Stage &amp; Floral Decor</h3>
+                    <p class="service-desc theme-text-muted text-sm leading-relaxed transition">
+                        Royal stage arrangements,fresh floral styling, and backdrops designed for your function.
+                    </p>
+                </div>
+
+                <div class="service-card theme-bg-card p-8 rounded-2xl border theme-border transition duration-300 shadow-md">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5 transition">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="service-title text-xl font-serif font-bold mb-2 transition">Royal Catering &amp; Live BBQ</h3>
+                    <p class="service-desc theme-text-muted text-sm leading-relaxed transition">
+                        Authentic traditional dishes, Mutton Karahi, Biryani, live BBQ counters, naan stations, and desserts.
+                    </p>
+                </div>
+
+                <div class="service-card theme-bg-card p-8 rounded-2xl border theme-border transition duration-300 shadow-md">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5 transition">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3 class="service-title text-xl font-serif font-bold mb-2 transition">Central HVAC Climate Control</h3>
+                    <p class="service-desc theme-text-muted text-sm leading-relaxed transition">
+                        Full air conditioning and heating system ensuring guest comfort throughout summer and winter seasons.
+                    </p>
+                </div>
+
+                <div class="service-card theme-bg-card p-8 rounded-2xl border theme-border transition duration-300 shadow-md">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5 transition">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="service-title text-xl font-serif font-bold mb-2 transition">Uninterrupted Power Backup</h3>
+                    <p class="service-desc theme-text-muted text-sm leading-relaxed transition">
+                        Heavy-duty commercial power generators for seamless lighting, HVAC, and audio function during your event.
+                    </p>
+                </div>
+
+                <div class="service-card theme-bg-card p-8 rounded-2xl border theme-border transition duration-300 shadow-md">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5 transition">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                    <h3 class="service-title text-xl font-serif font-bold mb-2 transition">Parking &amp; Valet Security</h3>
+                    <p class="service-desc theme-text-muted text-sm leading-relaxed transition">
+                        Spacious car parking grounds, valet attendants, and attentive security personnel for guest safety.
+                    </p>
+                </div>
+
+                <div class="service-card theme-bg-card p-8 rounded-2xl border theme-border transition duration-300 shadow-md">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="service-title text-xl font-serif font-bold mb-2 transition">Chandelier Ambient Lighting</h3>
+                    <p class="service-desc theme-text-muted text-sm leading-relaxed transition">
+                        Crystal chandeliers, warm LED mood lighting, and high-definition audio systems for music and speeches.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Cost Estimator Calculator (3 Categories Only) -->
+    <section id="calculator" class="py-20 theme-bg-sec relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="theme-bg-card rounded-3xl p-6 sm:p-10 border theme-border shadow-xl">
+                <div class="text-center mb-8">
+                    <span class="text-gold text-xs font-semibold tracking-widest uppercase">PKR 1,100 to 3,800</span>
+                    <h2 class="text-3xl font-serif font-bold mt-1">Pak Gold Package Estimator</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label for="calc-event" class="block text-xs font-semibold uppercase tracking-wider mb-2">Function Type</label>
+                        <select id="calc-event" class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold">
+                            <option value="Barat Wedding">Barat Wedding</option>
+                            <option value="Walima Reception">Walima Reception</option>
+                            <option value="Mehndi / Mayun">Mehndi Function</option>
+                            <option value="Corporate Event">Corporate Conference</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-guests" class="text-xs font-semibold uppercase tracking-wider">Guest Count</label>
+                            <span id="calc-guests-val" class="text-gold font-bold">300 Guests</span>
+                        </div>
+                        <input type="range" id="calc-guests" min="100" max="1000" step="25" value="300" class="w-full gold-slider cursor-pointer mt-2">
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <span class="block text-xs font-semibold uppercase tracking-wider mb-3">Select Category</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="pkg-option cursor-pointer border theme-border theme-bg-input rounded-xl p-4 text-center transition" id="pkg-silver-label">
+                            <input type="radio" name="calc-pkg" value="silver" class="sr-only" checked>
+                            <p class="pkg-title font-serif font-bold text-base">Silver</p>
+                            <p class="pkg-rate text-xs font-bold text-gold mt-2">PKR 1,100 / Head</p>
+                        </label>
+
+                        <label class="pkg-option cursor-pointer border theme-border theme-bg-input rounded-xl p-4 text-center transition" id="pkg-gold-label">
+                            <input type="radio" name="calc-pkg" value="gold" class="sr-only">
+                            <p class="pkg-title font-serif font-bold text-base">Gold</p>
+                            <p class="pkg-rate text-xs font-bold text-gold mt-2">PKR 2,200 / Head</p>
+                        </label>
+
+                        <label class="pkg-option cursor-pointer border theme-border theme-bg-input rounded-xl p-4 text-center transition" id="pkg-platinum-label">
+                            <input type="radio" name="calc-pkg" value="platinum" class="sr-only">
+                            <p class="pkg-title font-serif font-bold text-base">Platinum</p>
+                            <p class="pkg-rate text-xs font-bold text-gold mt-2">PKR 3,800 / Head</p>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="theme-bg-input p-6 rounded-2xl border theme-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs theme-text-muted uppercase tracking-wider">Estimated Total Cost</p>
+                        <p class="text-3xl font-serif font-bold gold-gradient-text" id="calc-total">PKR 330,000</p>
+                        <p class="text-xs theme-text-muted mt-1">Category Rate: <span id="rate-display" class="text-gold font-semibold">PKR 1,100</span> / head</p>
+                    </div>
+                    <button type="button" id="calc-reserve-btn" class="w-full sm:w-auto px-6 py-3.5 gold-gradient-bg text-zinc-950 font-bold rounded-xl hover:brightness-110 transition shadow-md text-sm">
+                        Book With This Estimate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <span class="text-gold text-xs font-semibold tracking-widest uppercase">PGM Showcase</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold mt-1">Stage &amp; Event Gallery</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-4 md:mt-0" id="gallery-filters">
+                    <button type="button" class="filter-btn active px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border transition" data-filter="all">All</button>
+                    <button type="button" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border transition" data-filter="stages">Stage Decor</button>
+                    <button type="button" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border transition" data-filter="dining">Dining &amp; Buffet</button>
+                    <button type="button" class="filter-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border transition" data-filter="lighting">Lighting &amp; Setup</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <div class="gallery-item stages group relative h-72 rounded-xl overflow-hidden border theme-border shadow-lg bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+                         alt="Floral Stage Decor"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                         onerror="handleImageFallback(this, 'ROYAL STAGE DECOR', 'Floral Stage Arrangement')">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs text-gold-light font-semibold uppercase tracking-wider">Stage Decor</span>
+                        <h4 class="text-lg font-serif font-bold">Barat Floral Stage Setup</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item dining group relative h-72 rounded-xl overflow-hidden border theme-border shadow-lg bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80"
+                         alt="Buffet Dining Setup"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                         onerror="handleImageFallback(this, 'ROYAL BUFFET', 'Catering &amp; Buffet Layout')">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs text-gold-light font-semibold uppercase tracking-wider">Dining &amp; Catering</span>
+                        <h4 class="text-lg font-serif font-bold">Executive Buffet Arrangement</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item lighting group relative h-72 rounded-xl overflow-hidden border theme-border shadow-lg bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+                         alt="Chandelier Hall Lighting"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                         onerror="handleImageFallback(this, 'CHANDELIER LIGHTING', 'Hall Ambient Illumination')">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs text-gold-light font-semibold uppercase tracking-wider">Lighting Ambience</span>
+                        <h4 class="text-lg font-serif font-bold">Grand Chandelier Setup</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item stages group relative h-72 rounded-xl overflow-hidden border theme-border shadow-lg bg-slate-900">
+                   <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+                alt="Walima Reception Stage"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                   onerror="handleImageFallback(this)">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs text-gold-light font-semibold uppercase tracking-wider">Walima Stage</span>
+                        <h4 class="text-lg font-serif font-bold">Royal White &amp; Gold Theme</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item dining group relative h-72 rounded-xl overflow-hidden border theme-border shadow-lg bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
+                         alt="VIP Seating Layout"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                         onerror="handleImageFallback(this, 'VIP SEATING', 'Round Table Banquet Arrangement')">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs text-gold-light font-semibold uppercase tracking-wider">Banquet Layout</span>
+                        <h4 class="text-lg font-serif font-bold">VIP Round Table Setup</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item lighting group relative h-72 rounded-xl overflow-hidden border theme-border shadow-lg bg-slate-900">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80"
+                         alt="Evening Illumination"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                         onerror="handleImageFallback(this, 'EVENING ILLUMINATION', 'Pak Gold Marquee Exterior')">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-xs text-gold-light font-semibold uppercase tracking-wider">Marquee Exterior</span>
+                        <h4 class="text-lg font-serif font-bold">Evening Entrance Illumination</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="py-20 theme-bg-sec relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-10">
+                <div>
+                    <span class="text-gold text-xs font-semibold tracking-widest uppercase">Testimonials</span>
+                    <h2 class="text-3xl font-serif font-bold mt-1">Customer Reviews</h2>
+                </div>
+                <button type="button" id="open-review-modal" class="mt-4 sm:mt-0 px-5 py-2.5 gold-gradient-bg text-zinc-950 font-semibold rounded-xl shadow-md text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> Share Your Review
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="reviews-container">
+                <div class="review-card theme-bg-card p-6 rounded-2xl border theme-border shadow-sm transition">
+                    <div class="flex text-amber-400 text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs theme-text-muted italic mb-4">"Pak Gold Marquee par hum ne Barat organize ki thi. Stage decor aur catering dono boht zabardast the."</p>
+                    <h4 class="font-bold text-sm">Tariq Mehmood</h4>
+                    <span class="text-[10px] text-gold uppercase">Jauharabad</span>
+                </div>
+
+                <div class="review-card theme-bg-card p-6 rounded-2xl border theme-border shadow-sm transition">
+                    <div class="flex text-amber-400 text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs theme-text-muted italic mb-4">"AC cooling, power generator backup aur parking ka intezam boht aala tha. Walima function kafi shandar raha."</p>
+                    <h4 class="font-bold text-sm">Malik Imran</h4>
+                    <span class="text-[10px] text-gold uppercase">Khushab</span>
+                </div>
+
+                <div class="review-card theme-bg-card p-6 rounded-2xl border theme-border shadow-sm transition">
+                    <div class="flex text-amber-400 text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs theme-text-muted italic mb-4">"Platinum tier package lia tha, khana boht tasty tha aur stage lightings ne sab mehmanon ko impress kia."</p>
+                    <h4 class="font-bold text-sm">Usman Awan</h4>
+                    <span class="text-[10px] text-gold uppercase">Jauharabad</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Reservation Request</span>
+                <h2 class="text-3xl font-serif font-bold mt-1">Book Pak Gold Marquee</h2>
+                <p class="theme-text-muted text-xs mt-2">Fill out the inquiry details below to send your reservation request directly via WhatsApp.</p>
+            </div>
+
+            <form id="booking-form" class="theme-bg-card p-6 sm:p-10 rounded-3xl border theme-border shadow-xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="book-name" class="block text-xs font-semibold uppercase tracking-wider mb-2">Full Name *</label>
+                        <input type="text" id="book-name" required placeholder="e.g. Tariq Khan" class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm">
+                    </div>
+                    <div>
+                        <label for="book-phone" class="block text-xs font-semibold uppercase tracking-wider mb-2">Phone / WhatsApp *</label>
+                        <input type="tel" id="book-phone" required placeholder="0302 6259676" class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm">
+                    </div>
+                    <div>
+                        <label for="book-date" class="block text-xs font-semibold uppercase tracking-wider mb-2">Event Date *</label>
+                        <input type="date" id="book-date" required class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm">
+                    </div>
+                    <div>
+                        <label for="book-type" class="block text-xs font-semibold uppercase tracking-wider mb-2">Event Function *</label>
+                        <select id="book-type" class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm">
+                            <option value="Barat / Wedding">Barat / Wedding</option>
+                            <option value="Walima">Walima Reception</option>
+                            <option value="Mehndi / Mayun">Mehndi Function</option>
+                            <option value="Corporate Event">Corporate Conference</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="book-guests" class="block text-xs font-semibold uppercase tracking-wider mb-2">Estimated Guests *</label>
+                        <input type="number" id="book-guests" min="50" max="1200" placeholder="e.g. 300" required class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm">
+                    </div>
+                    <div>
+                        <label for="book-slot" class="block text-xs font-semibold uppercase tracking-wider mb-2">Shift / Time Slot *</label>
+                        <select id="book-slot" class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm">
+                            <option value="Lunch (1:00 PM - 4:00 PM)">Lunch (1:00 PM - 4:00 PM)</option>
+                            <option value="Dinner (7:00 PM - 10:00 PM)">Dinner (7:00 PM - 10:00 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label for="book-notes" class="block text-xs font-semibold uppercase tracking-wider mb-2">Special Requirements</label>
+                    <textarea id="book-notes" rows="3" placeholder="Decor preferences, menu changes, or VIP seating requirements..." class="w-full theme-bg-input border theme-border rounded-xl px-4 py-3 focus:outline-none focus:border-gold text-sm"></textarea>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button type="submit" class="w-full sm:w-auto px-10 py-3.5 gold-gradient-bg text-zinc-950 font-bold text-sm rounded-xl shadow-md hover:brightness-110 transition">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Location & Contact Section -->
+    <section id="location" class="py-20 theme-bg-sec relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-gold text-xs font-semibold tracking-widest uppercase">Reach Out To Us</span>
+                        <h2 class="text-3xl font-serif font-bold mt-1">Exact Location &amp; Contact</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 rounded-xl theme-bg-card border theme-border shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-gold/15 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Owners &amp; Management</h4>
+                                <p class="text-sm text-gold font-medium">Arshad Khan Baloch &amp; Ahsan Awan</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-xl theme-bg-card border theme-border shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-gold/15 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Marquee Address</h4>
+                                <p class="text-sm theme-text-muted">Mangoor Bypass Road, Jauharabad, District Khushab, Punjab</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 rounded-xl theme-bg-card border theme-border shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-gold/15 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Direct Phone / WhatsApp</h4>
+                                <p class="text-sm theme-text-muted">03026259676</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a id="whatsapp-btn" href="https://wa.me/923026259676" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition shadow-md text-sm">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden border theme-border shadow-xl h-[380px] theme-bg-card relative">
+                    <iframe
+                        title="Pak Gold Marquee Jauharabad Google Map"
+                        src="https://www.google.com/maps?q=Mangoor+Bypass+Road+Jauharabad+Khushab&output=embed"
+                        class="w-full h-full border-0"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="theme-bg-sec border-t theme-border py-10 theme-text-muted text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <span class="font-serif text-2xl font-bold gold-gradient-text block">PAK GOLD MARQUEE (PGM)</span>
+            <p class="theme-text-muted">Mangoor Bypass Road, Jauharabad, District Khushab</p>
+            <p class="theme-text-muted opacity-80 pt-1">&copy; <span id="year-span"></span> Pak Gold Marquee. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="whatsapp-float-btn" href="https://wa.me/923026259676" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl flex items-center justify-center hover:scale-110 transition duration-300">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Booking & Review Confirmation Modal -->
+    <div id="modal-overlay" class="royal-modal-backdrop fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="royal-modal-card theme-bg-card border theme-border rounded-3xl p-8 max-w-md w-full text-center">
+            <div class="royal-modal-shimmer"></div>
+
+            <div class="royal-badge-anim w-16 h-16 rounded-2xl gold-gradient-bg text-zinc-950 flex items-center justify-center text-2xl mx-auto mb-4 shadow-md">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold gold-gradient-text mb-2">Pak Gold Marquee</h3>
+            <p class="text-sm theme-text-muted mb-6 leading-relaxed" id="modal-msg">Thank you! Your request has been processed.</p>
+            <button type="button" id="modal-close" class="px-7 py-2.5 gold-gradient-bg text-zinc-950 font-bold rounded-xl hover:brightness-110 active:scale-[0.98] transition text-sm">Done</button>
+        </div>
+    </div>
+
+    <!-- Review Submission Modal -->
+    <div id="review-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="theme-bg-card border theme-border rounded-3xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl">
+            <h3 class="text-xl font-serif font-bold mb-4">Share Your Review</h3>
+            <form id="review-form" class="space-y-4">
+                <div>
+                    <label for="rev-name" class="block text-xs uppercase font-semibold mb-1">Your Name</label>
+                    <input type="text" id="rev-name" required placeholder="e.g. Kamran Malik" class="w-full theme-bg-input border theme-border rounded-xl p-3 text-sm focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label for="rev-city" class="block text-xs uppercase font-semibold mb-1">City</label>
+                    <input type="text" id="rev-city" required placeholder="e.g. Jauharabad" class="w-full theme-bg-input border theme-border rounded-xl p-3 text-sm focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label for="rev-text" class="block text-xs uppercase font-semibold mb-1">Your Feedback</label>
+                    <textarea id="rev-text" rows="3" required placeholder="Write your experience with PGM..." class="w-full theme-bg-input border theme-border rounded-xl p-3 text-sm focus:outline-none focus:border-gold"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-3 gold-gradient-bg text-zinc-950 font-bold rounded-xl text-xs uppercase tracking-wider">Submit Review</button>
+                    <button type="button" id="review-modal-close" class="px-4 py-3 theme-bg-input border theme-border rounded-xl text-xs uppercase font-semibold">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

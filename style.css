@@ -1,0 +1,281 @@
+/* Refined Dark & Light Theme Palette with High Contrast Click/Hover States */
+:root.dark-mode {
+    --bg-primary: #090D16;
+    --bg-secondary: #0F172A;
+    --bg-card: #162032;
+    --bg-input: #0B1120;
+    --text-main: #F8FAFC;
+    --text-muted: #CBD5E1;
+    --border-gold: rgba(244, 208, 104, 0.28);
+    --nav-bg: rgba(9, 13, 22, 0.94);
+    --gold-grad-start: #FFF3C4;
+    --gold-grad-mid: #E5BE46;
+    --gold-grad-end: #B88B14;
+    --active-pill-bg: #F4D068;
+    --active-pill-text: #090D16;
+    --logo-badge-bg: #111827;
+    --logo-badge-border: #F4D068;
+    --logo-badge-text: #F4D068;
+}
+
+:root.light-mode {
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #EEF2F6;
+    --bg-card: #FFFFFF;
+    --bg-input: #F1F5F9;
+    --text-main: #0F172A;
+    --text-muted: #334155;
+    --border-gold: rgba(146, 108, 6, 0.35);
+    --nav-bg: rgba(255, 255, 255, 0.96);
+    --gold-grad-start: #B4820A;
+    --gold-grad-mid: #926C06;
+    --gold-grad-end: #6B4E00;
+    --active-pill-bg: #0F172A;
+    --active-pill-text: #F8FAFC;
+    --logo-badge-bg: #FFFBEB;
+    --logo-badge-border: #926C06;
+    --logo-badge-text: #7A5900;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-bg-sec { background-color: var(--bg-secondary); }
+.theme-bg-card { background-color: var(--bg-card); }
+.theme-bg-input { background-color: var(--bg-input); color: var(--text-main); }
+.theme-text-muted { color: var(--text-muted); }
+.theme-border { border-color: var(--border-gold); }
+.theme-nav { background-color: var(--nav-bg); }
+
+/* PGM Logo Badge Alignment & Theme Contrast */
+.pgm-logo-badge {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 9999px;
+    border: 2px solid var(--logo-badge-border);
+    background-color: var(--logo-badge-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.pgm-logo-text {
+    color: var(--logo-badge-text);
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* Navigation & Interactive States */
+.nav-link {
+    color: var(--text-main);
+}
+
+.nav-link:hover,
+.nav-link.active-nav {
+    color: #E5BE46;
+}
+
+:root.light-mode .nav-link:hover,
+:root.light-mode .nav-link.active-nav {
+    color: #926C06;
+    font-weight: 600;
+}
+
+/* Service Card Hover & Click/Focus States */
+.service-card:hover,
+.service-card:focus-within {
+    border-color: #E5BE46;
+    background-color: var(--bg-input);
+}
+
+.service-card:hover .service-title,
+.service-card:focus-within .service-title {
+    color: #E5BE46;
+}
+
+:root.light-mode .service-card:hover .service-title,
+:root.light-mode .service-card:focus-within .service-title {
+    color: #926C06;
+}
+
+.service-card:hover .service-icon {
+    background-color: #E5BE46;
+    color: #090D16;
+}
+
+/* Package Category Selection States */
+.pkg-option {
+    color: var(--text-main);
+}
+
+.pkg-option:hover {
+    border-color: #E5BE46;
+}
+
+.pkg-option.is-selected {
+    background-color: var(--active-pill-bg);
+    color: var(--active-pill-text);
+    border-color: var(--active-pill-bg);
+}
+
+.pkg-option.is-selected .pkg-rate {
+    color: var(--active-pill-text);
+}
+
+/* Gallery Filter Buttons */
+.filter-btn {
+    color: var(--text-main);
+    border-color: var(--border-gold);
+    background-color: var(--bg-card);
+}
+
+.filter-btn:hover {
+    border-color: #E5BE46;
+}
+
+.filter-btn.active {
+    background-color: var(--active-pill-bg);
+    color: var(--active-pill-text);
+    border-color: var(--active-pill-bg);
+}
+
+/* Typography Gradients */
+.gold-gradient-text {
+    background: linear-gradient(135deg, var(--gold-grad-start) 0%, var(--gold-grad-mid) 55%, var(--gold-grad-end) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+    background: linear-gradient(135deg, #F4D068 0%, #D4AF37 55%, #B88B14 100%);
+}
+
+.hero-gold-text {
+    background: linear-gradient(135deg, #FFF5CC 0%, #F4D068 50%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Custom Range Slider */
+input[type="range"].gold-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.28);
+    outline: none;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F4D068, #B88B14);
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+/* Royal Animated Popup Keyframes */
+@keyframes popupEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.92);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.015);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes popupExit {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+    }
+}
+
+@keyframes crownFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(-4deg);
+    }
+}
+
+@keyframes shimmerSweep {
+    0% {
+        transform: translateX(-140%) skewX(-18deg);
+    }
+    100% {
+        transform: translateX(240%) skewX(-18deg);
+    }
+}
+
+.royal-modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.royal-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.royal-modal-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px var(--border-gold),
+        0 0 35px rgba(212, 175, 55, 0.14);
+}
+
+.royal-modal-backdrop.is-open .royal-modal-card {
+    animation: popupEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.royal-modal-backdrop.is-closing .royal-modal-card {
+    animation: popupExit 0.24s ease-in forwards;
+}
+
+.royal-modal-shimmer {
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 243, 196, 0.14),
+        transparent
+    );
+    animation: shimmerSweep 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.royal-badge-anim {
+    animation: crownFloat 2.8s ease-in-out infinite;
+}
